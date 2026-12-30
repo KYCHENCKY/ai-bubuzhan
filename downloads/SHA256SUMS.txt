@@ -1,1 +1,2 @@
 aac8a408dcf79a5bea2a0b9db8115384f41cb581d1aad82266938bfb750b7eb5  CodexLauncher_2.3.1_x64-setup.exe
+79c34551a1a84534301532ef83ad213d7b8fb38aef6b01f3aa7ab195b2d41ca3  CodexLauncher_2.4.0_x64-setup.exe
