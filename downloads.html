@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="下载 AI 补给站 Codex 启动器 Windows 版，查看 macOS 版本状态、安装说明与校验信息。">
+<title>下载 Codex 启动器 · AI 补给站</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}
+:root{--ink:#f4f6ff;--soft:#b1bed8;--line:#293149;--mint:#85eee1;--panel:#141a2c}
+body{margin:0;background:#0b0e19;color:var(--ink);font:15px/1.65 Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1232px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:#0d101c}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;font-size:20px;font-weight:750;white-space:nowrap;text-decoration:none}
+.brand i{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:linear-gradient(110deg,#80efdb,#b8b7ff);color:#0b1423;font-style:normal}
+button,a{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation}
+nav{display:flex;align-items:center;gap:clamp(12px,1.8vw,30px)}
+nav a{color:#c7d3ed;font-size:14px;font-weight:500;white-space:nowrap;padding:8px 0;transition:color .16s}
+nav a:hover,nav a.active{color:var(--mint)}
+nav a.active{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.phone-contact{display:none}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-download{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid transparent;border-radius:9px;background:linear-gradient(110deg,#80efdb,#b8b7ff);color:#0b1423;font-size:14px;font-weight:750;white-space:nowrap;transition:filter .16s,transform .16s}
+.top-download:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.top-download .short{display:none}
+#menu{display:none;padding:7px 11px;border:1px solid #353e58;border-radius:9px;background:#171d31;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.kicker{display:inline-block;padding:5px 11px;border:1px solid #2c5058;border-radius:99px;background:#15303a;color:var(--mint);font:600 12px/1.6 Consolas,monospace;letter-spacing:.055em}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #222a3e;background:radial-gradient(ellipse 54% 110% at 86% -12%,rgba(93,117,203,.35),transparent 56%),radial-gradient(ellipse 30% 80% at 2% 100%,rgba(83,176,170,.1),transparent 65%),#0c1020}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;padding:60px 0 48px}
+.hero h1{margin:17px 0 15px;font-size:clamp(36px,4.7vw,62px);line-height:1.16;letter-spacing:-.045em}
+.hero h1 span{display:block;margin-top:4px;background:linear-gradient(100deg,#73f4de,#c0afff 85%);background-clip:text;color:transparent;font-size:.76em}
+.hero p{max-width:700px;margin:0;color:var(--soft);font-size:16px;line-height:1.8}
+.hero-badge{display:flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #2c5058;border-radius:999px;background:#11292f;color:#bcd3d3;font-size:13px;white-space:nowrap}
+.hero-badge b{color:var(--mint);font-size:15px}.hero-badge i{width:7px;height:7px;border-radius:50%;background:#66ffc8;box-shadow:0 0 0 4px rgba(102,255,200,.12)}
+.download-area{padding:42px 0 66px}
+.download-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.download-head h2{margin:0 0 6px;font-size:clamp(25px,2.6vw,34px);line-height:1.35}
+.download-head p{margin:0;color:var(--soft);font-size:14px;line-height:1.75}
+.download-head a{color:var(--mint);white-space:nowrap;font-size:14px;font-weight:600}
+.download-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.download-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid #2e3c59;border-radius:20px;background:linear-gradient(155deg,#1a2239,#101626);box-shadow:0 18px 55px #02050f55}
+.download-card-win{border-color:#3d6d6d;background:linear-gradient(155deg,#1a2934,#101723)}
+.download-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.download-os{display:flex;align-items:center;gap:13px;min-width:0}
+.download-icon{display:grid;flex:none;place-items:center;width:46px;height:46px;border:1px solid #31525a;border-radius:13px;background:#182d36;color:var(--mint);font:700 12px/1 Consolas,monospace;letter-spacing:-.03em}
+.download-icon svg{width:22px;height:22px}
+.download-os small{display:block;color:#8ca1b9;font:600 11px/1.4 Consolas,monospace;letter-spacing:.1em}
+.download-os h3{margin:3px 0 0;font-size:23px;line-height:1.3}
+.download-badge{flex:none;padding:4px 9px;border:1px solid #2d6f68;border-radius:999px;background:#143b3b;color:#7ce9dc;font-size:12px;font-weight:700}
+.download-badge-soon{border-color:#4b4f62;background:#24283a;color:#aab3cb}
+.download-card>p{margin:14px 0 0;color:#b3c0da;font-size:14px;line-height:1.75}
+.download-points{display:grid;gap:7px;margin:16px 0 0;padding:0;list-style:none;color:#cbd6ec;font-size:13.5px}
+.download-points li{display:flex;align-items:flex-start;gap:8px}
+.download-points li:before{content:'✓';color:var(--mint);font-weight:700}
+.download-card-mac .download-points li:before{color:#79839b}
+.download-file{display:flex;flex-direction:column;gap:5px;margin-top:18px;padding:12px 13px;border:1px solid #2a3652;border-radius:12px;background:#0b1120}
+.download-file span{color:#93a4c2;font-size:12px}
+.download-file code{display:block;color:#d8e2f7;font:11px/1.55 Consolas,monospace;word-break:break-all;user-select:all}
+.download-button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:47px;margin-top:16px;padding:11px 18px;border:0;border-radius:11px;background:linear-gradient(110deg,#80efdb,#b8b7ff);box-shadow:0 12px 28px #46b3b52b;color:#0b1423;font-size:15px;font-weight:750;text-align:center;transition:filter .16s,transform .16s}
+a.download-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.download-button-disabled{cursor:not-allowed;border:1px solid #303b55;background:#1a2234;box-shadow:none;color:#8e99b2;font-weight:600}
+.download-card>p.download-small{margin-top:10px;color:#8593ae;font-size:12px;line-height:1.65}
+.download-update-note{display:flex;align-items:flex-start;gap:13px;margin-top:18px;padding:16px 18px;border:1px solid #2a4254;border-radius:14px;background:#0e1a27}
+.download-update-note>span{display:grid;flex:none;place-items:center;width:29px;height:29px;border-radius:9px;background:#17313a;color:var(--mint);font-size:18px;line-height:1}
+.download-update-note p{margin:0;color:#aebcd8;font-size:13.5px;line-height:1.75}
+.download-update-note strong,.download-update-note b{color:#e1ebff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.step{padding:18px;border:1px solid #27324b;border-radius:14px;background:#101626}
+.step b{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#17233c;color:var(--mint);font:700 12px/1 Consolas,monospace}
+.step strong{display:block;margin-top:12px;font-size:15px}
+.step span{display:block;margin-top:4px;color:#8997b2;font-size:13px;line-height:1.65}
+.download-foot{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid #232d44;color:#7e8daa;font-size:12px;line-height:1.7}
+.download-foot a{color:#9fb6dc;text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid #222a3e;background:#0d101c;padding:28px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-inner p{margin:0;color:#7f8da8;font-size:12.5px;line-height:1.7}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.footer-links a{color:#b9c6df;font-size:13px;font-weight:500}
+.footer-links a:hover{color:var(--mint)}
+@media(max-width:1050px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:12px 4%;background:#111624;box-shadow:0 18px 30px #0005}
+ nav.open{display:grid;gap:0}
+ nav a{padding:12px 0;border-top:1px solid var(--line);text-align:left}
+ .phone-contact{display:block;text-align:left;padding:12px 0;border-top:1px solid var(--line);color:#c7d3ed}
+}
+@media(max-width:740px){
+ .wrap{width:calc(100% - 32px);max-width:540px}
+ header .bar{min-height:62px}
+ .brand{gap:7px;font-size:17px}.brand i{width:30px;height:30px}
+ .top-download{min-height:34px;padding:7px 10px;font-size:12px}
+ .top-download .long{display:none}.top-download .short{display:inline}
+ .hero .wrap{display:block;padding:38px 0 32px}
+ .hero h1{margin-top:15px;font-size:clamp(34px,10vw,48px)}
+ .hero p{font-size:14px}.hero-badge{display:inline-flex;margin-top:20px}
+ .download-area{padding:32px 0 46px}
+ .download-head{display:block}.download-head a{display:inline-block;margin-top:10px}
+ .download-grid,.steps{grid-template-columns:1fr}
+ .download-card{padding:18px}.download-button{font-size:14px}
+ .download-foot{flex-direction:column;gap:5px}
+ footer{padding:24px 0}.footer-inner{display:block}.footer-links{margin-top:14px;gap:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="wrap bar">
+  <a href="index.html" class="brand"><i>✦</i>AI 补给站</a>
+  <nav id="nav" aria-label="主导航">
+   <a href="index.html">首页</a>
+   <a href="index.html#plans">全部套餐</a>
+   <a href="index.html#guides">使用教程</a>
+   <a href="index.html#faq">常见问题</a>
+   <a href="downloads.html" class="active" aria-current="page">下载启动器</a>
+   <a class="phone-contact" href="https://shop.getcodecode.site/" target="_blank" rel="noopener noreferrer">联系客服 ↗</a>
+  </nav>
+  <div class="top-actions">
+   <a class="top-download" href="downloads/CodexLauncher_2.3.1_x64-setup.exe" download><span class="long">下载 Windows 启动器</span><span class="short">下载启动器</span></a>
+   <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="展开导航">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="wrap">
+   <div>
+    <div class="kicker">LAUNCHER / DOWNLOAD</div>
+    <h1>下载 Codex 启动器<span>Windows 版现已可用</span></h1>
+    <p>按你的系统选择版本。Windows 用户可直接下载安装；macOS 安装包暂未提供，请勿从其他来源下载仿冒程序。</p>
+   </div>
+   <div class="hero-badge"><i></i><span>当前最新 <b>v2.3.1</b></span></div>
+  </div>
+ </section>
+
+ <section class="download-area" id="downloads">
+  <div class="wrap">
+   <div class="download-head">
+    <div>
+     <h2>选择你的系统</h2>
+     <p>Windows 版内置普通目录与隔离空间两种启动方式，可在启动器内检查更新。</p>
+    </div>
+    <a href="index.html">← 返回套餐首页</a>
+   </div>
+
+   <div class="download-grid">
+    <article class="download-card download-card-win">
+     <div class="download-card-top">
+      <div class="download-os">
+       <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.2 10.4 4v7.2H3V5.2Zm8.4-1.36L21 2.5v8.7h-9.6V3.84ZM3 12.3h7.4v7.2L3 18.3v-6Zm8.4 0H21v8.7l-9.6-1.4v-7.3Z"/></svg></span>
+       <div><small>WINDOWS</small><h3>Windows 版</h3></div>
+      </div>
+      <span class="download-badge">可下载</span>
+     </div>
+     <p>支持 Windows 10 / 11 x64，使用官方 Codex 客户端，提供普通目录与隔离空间两种启动方式。</p>
+     <ul class="download-points">
+      <li>普通目录保留原有聊天记录</li>
+      <li>隔离空间使用独立账号与工作区</li>
+      <li>应用内检查更新，一键升级</li>
+     </ul>
+     <div class="download-file">
+      <span>版本 v2.3.1 · x64 安装包 · 2,286,258 字节</span>
+      <code>SHA-256: aac8a408dcf79a5bea2a0b9db8115384f41cb581d1aad82266938bfb750b7eb5</code>
+     </div>
+     <a class="download-button" href="downloads/CodexLauncher_2.3.1_x64-setup.exe" download>下载 Windows 版 <span aria-hidden="true">↓</span></a>
+     <p class="download-small">安装包未做 Authenticode 代码签名，Windows SmartScreen 可能提示“未知发布者”。下载后请先核对上方 SHA-256 校验值，再决定是否安装。</p>
+    </article>
+
+    <article class="download-card download-card-mac">
+     <div class="download-card-top">
+      <div class="download-os">
+       <span class="download-icon" aria-hidden="true">mac</span>
+       <div><small>MACOS</small><h3>macOS 版</h3></div>
+      </div>
+      <span class="download-badge download-badge-soon">暂未提供</span>
+     </div>
+     <p>macOS 安装包尚未上传，因此目前没有可下载的 macOS 版本。开放后会在本页更新。</p>
+     <ul class="download-points">
+      <li>当前渠道：暂无 macOS 安装包</li>
+      <li>请勿从其他来源下载仿冒程序</li>
+      <li>Windows 版可正常下载并使用</li>
+     </ul>
+     <div class="download-file"><span>当前状态</span><code>macOS installer · not available</code></div>
+     <span class="download-button download-button-disabled" aria-disabled="true">macOS 版暂未提供</span>
+     <p class="download-small">需要 macOS 版时，请先打开 AI 补给站发卡网向客服确认上线时间。</p>
+    </article>
+   </div>
+
+   <div class="download-update-note">
+    <span aria-hidden="true">↻</span>
+    <p><strong>已经安装？</strong>打开启动器，点击窗口底部的 <b>检查更新</b>。发现新版本后会显示版本说明和下载进度，下载完成时自动校验数字签名并启动安装，安装完成后启动器会自动重新打开。旧版 v2.2.1 及更早版本没有更新器，需要手动安装一次 v2.3.1。</p>
+   </div>
+
+   <div class="steps" aria-label="安装步骤">
+    <div class="step"><b>01</b><strong>下载并运行安装包</strong><span>双击下载的 .exe，按提示完成安装。</span></div>
+    <div class="step"><b>02</b><strong>输入卡密激活</strong><span>卡密请在 AI 补给站发卡网购买，激活后绑定当前电脑。</span></div>
+    <div class="step"><b>03</b><strong>启动官方 Codex</strong><span>选择普通目录或隔离空间，点击“启动 Codex”。</span></div>
+   </div>
+
+   <div class="download-foot">
+    <span>更新清单：<a href="updates/latest.json">updates/latest.json</a> · 校验值：<a href="downloads/SHA256SUMS.txt">downloads/SHA256SUMS.txt</a> · 更新签名：<a href="downloads/CodexLauncher_2.3.1_x64-setup.exe.sig">.sig</a></span>
+    <span>当前下载页仅提供 Windows x64 安装包。</span>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap footer-inner">
+  <p>AI 补给站 · Codex 启动器下载<br>购买、订单与售后请前往 AI 补给站发卡网。</p>
+  <div class="footer-links">
+   <a href="index.html">套餐首页</a>
+   <a href="https://shop.getcodecode.site/" target="_blank" rel="noopener noreferrer">发卡网 ↗</a>
+   <a href="index.html#faq">常见问题</a>
+   <a href="downloads.html">下载启动器</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'收起导航':'展开导航');menu.textContent=open?'×':'☰'}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+document.addEventListener('click',event=>{if(!event.target.closest('#menu'))setMenu(false)});
+</script>
+</body>
+</html>
