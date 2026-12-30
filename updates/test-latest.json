@@ -1,0 +1,11 @@
+{
+  "version": "2.3.1",
+  "notes": "仅用于独立测试身份的更新流程验证。",
+  "pub_date": "2026-12-30T07:25:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTaU92M3NJYS9VV2tPclhKR1VpZE1QRis2SUF5aXhJbDltRlhJRjRkSFQvOWhIRWdYZGpTUCtyQStQUC9SUU5BMGV3Wm5QMHl0TkROU3N6L3kyNUpjTmt1L0EvMmoweWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjE1MzY2CWZpbGU6Q29kZXgg5ZCv5Yqo5ZmoIOa1i+ivlV8yLjMuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4zLjEKN0swTGJUdVZVSnppMkdGSkdaM280dkNSV2xDQUIxam5WV3o2NXVJY3JiV0xPSjhPRCtoMWYrdFFFcjBGM3RvcHBZNjByaXpIaStILzVmTi8xQzFnRGc9PQo=",
+      "url": "https://kychencky.github.io/ai-bubuzhan/updates/test/CodexLauncher_2.3.1_test_x64-setup.exe"
+    }
+  }
+}
