@@ -106,6 +106,18 @@ footer{border-top:1px solid #222a3e;background:#0d101c;padding:28px 0}
  footer{padding:24px 0}.footer-inner{display:block}.footer-links{margin-top:14px;gap:8px 14px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.001ms!important}}
+.mac-guide{scroll-margin-top:100px;margin:26px 0;display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,3vw,42px);align-items:center;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,2.5vw,32px);border-radius:22px}
+.mac-guide img{display:block;width:100%;height:auto;border-radius:12px}
+.mac-guide h2{font-size:23px;margin:0 0 14px}
+.mac-guide ol{list-style:none;counter-reset:guide;margin:0;padding:0}
+.mac-guide li{counter-increment:guide;position:relative;padding-left:38px;margin:14px 0;color:var(--soft);font-size:14px}
+.mac-guide li:before{content:counter(guide);position:absolute;left:0;top:1px;border-radius:50%;width:26px;line-height:26px;text-align:center;color:var(--mint);background:#193640;font-weight:bold}
+.mac-guide b{display:block;color:var(--ink);font-size:16px}
+.mac-guide p{color:#f5d492;margin:16px 0 0;font-size:13px}
+.mac-guide details{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.mac-guide summary{color:var(--mint);cursor:pointer}
+.mac-guide code{display:block;margin:8px 0;user-select:all}
+@media(max-width:850px){.mac-guide{grid-template-columns:1fr;scroll-margin-top:135px}}
 </style>
 </head>
 <body id="top">
@@ -187,14 +199,28 @@ footer{border-top:1px solid #222a3e;background:#0d101c;padding:28px 0}
       <li>应用内检查更新，一键升级</li>
      </ul>
      <div class="download-file">
-      <span>版本 v2.4.0 · Apple 芯片 DMG · 2,052,487 字节</span>
-      <code>SHA-256: 468a2ea3a06db0d48e8e5c970c38bda91c8fd750989ef942c59e8513d1b1c5c5</code>
+      <span>版本 v2.4.0 · Apple 芯片 DMG · 2,501,120 字节</span>
+      <code>SHA-256: 662c414d073c57b947f5e15c018162eef3e2b304b28f8ccebd26b9a899fe9a56</code>
      </div>
-     <a class="download-button" href="downloads/Codex-Launcher-macOS-2.4.0-arm64.dmg" download>下载 macOS 版（.dmg） <span aria-hidden="true">↓</span></a>
-     <p class="download-small">当前安装包为临时签名，未做 Apple Developer ID 签名与 Apple 公证，首次打开可能提示“无法验证开发者”。请在「系统设置 → 隐私与安全性」选择“仍要打开”，或右键启动器选择“打开”；下载后请先核对上方 SHA-256。</p>
+     <a class="download-button" href="downloads/Codex-Launcher-macOS-2.4.0-arm64.dmg?v=662c414d" download>下载 macOS 版（.dmg） <span aria-hidden="true">↓</span></a>
+     <p class="download-small">此版本仅有临时签名，未经 Apple 公证。首次打开可能提示无法验证开发者。<a href="#mac-guide">查看 Mac 安装图解与首次打开步骤 ↓</a></p>
      <p class="download-small">应用内自动更新使用 ZIP 包，由启动器按签名清单自动下载校验，无需手动安装：<a href="downloads/Codex-Launcher-macOS-2.4.0-arm64.zip">Codex-Launcher-macOS-2.4.0-arm64.zip</a>。</p>
     </article>
    </div>
+
+   <section class="mac-guide" id="mac-guide" aria-labelledby="mac-title">
+    <a href="downloads/mac-install.png" aria-label="放大查看 Mac 安装窗口"><img src="downloads/mac-install.png" width="1440" height="1104" alt="访达安装窗口，左侧 Codex 启动器沿箭头拖到右侧 Applications 文件夹"></a>
+    <div>
+     <h2 id="mac-title">Mac 安装与首次打开</h2>
+     <ol>
+      <li><b>把启动器拖入「应用程序」</b>核对下载文件后双击 DMG，按图中箭头拖到 Applications 文件夹。复制完成后推出镜像。</li>
+      <li><b>从「应用程序」双击启动器</b>如果已看到启动器窗口，就可以输入卡密。只有提示无法验证开发者或无法检查恶意软件时，才需要下一步。</li>
+      <li><b>确认来源可信后，选择「仍要打开」</b>关闭提示，进入「系统设置 → 隐私与安全性」，向下找到「安全性」。核对名称为 Codex 启动器，再点「仍要打开」，按系统提示确认。若没有按钮，先尝试重新打开应用。</li>
+     </ol>
+     <details><summary>如何核对 SHA-256？</summary>如果文件保存在「下载」且未改名，请在终端运行<code>shasum -a 256 ~/Downloads/Codex-Launcher-macOS-2.4.0-arm64.dmg</code>将结果的前 64 位与本页 Mac 下载按钮上方的 SHA-256 逐位对照。</details>
+     <p>若校验值不一致，或系统提示已损坏、会损害电脑，请停止安装。</p>
+    </div>
+   </section>
 
    <div class="download-update-note">
     <span aria-hidden="true">↻</span>

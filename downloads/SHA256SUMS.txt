@@ -1,4 +1,4 @@
 aac8a408dcf79a5bea2a0b9db8115384f41cb581d1aad82266938bfb750b7eb5  CodexLauncher_2.3.1_x64-setup.exe
 79c34551a1a84534301532ef83ad213d7b8fb38aef6b01f3aa7ab195b2d41ca3  CodexLauncher_2.4.0_x64-setup.exe
-468a2ea3a06db0d48e8e5c970c38bda91c8fd750989ef942c59e8513d1b1c5c5  Codex-Launcher-macOS-2.4.0-arm64.dmg
+662c414d073c57b947f5e15c018162eef3e2b304b28f8ccebd26b9a899fe9a56  Codex-Launcher-macOS-2.4.0-arm64.dmg
 2c27ce0d0f9db275631786c2c41f3ad3f2b131218589d1a4d9155fd0e23ab195  Codex-Launcher-macOS-2.4.0-arm64.zip
