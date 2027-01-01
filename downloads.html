@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="下载 AI 补给站 Codex 启动器 Windows 版与 macOS 版，查看安装说明、系统要求和校验信息。">
+<meta name="description" content="下载 AI 补给站 Codex 启动器 Windows 安装包与 macOS DMG，查看安装说明、系统要求和校验信息。">
 <title>下载 Codex 启动器 · AI 补给站</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
@@ -64,6 +64,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offse
 a.download-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .download-button-disabled{cursor:not-allowed;border:1px solid #303b55;background:#1a2234;box-shadow:none;color:#8e99b2;font-weight:600}
 .download-card>p.download-small{margin-top:10px;color:#8593ae;font-size:12px;line-height:1.65}
+.download-small a{color:#9fb6dc;text-decoration:underline;text-underline-offset:3px}
 .download-update-note{display:flex;align-items:flex-start;gap:13px;margin-top:18px;padding:16px 18px;border:1px solid #2a4254;border-radius:14px;background:#0e1a27}
 .download-update-note>span{display:grid;flex:none;place-items:center;width:29px;height:29px;border-radius:9px;background:#17313a;color:var(--mint);font-size:18px;line-height:1}
 .download-update-note p{margin:0;color:#aebcd8;font-size:13.5px;line-height:1.75}
@@ -132,7 +133,7 @@ footer{border-top:1px solid #222a3e;background:#0d101c;padding:28px 0}
    <div>
     <div class="kicker">LAUNCHER / DOWNLOAD</div>
     <h1>下载 Codex 启动器<span>Windows 与 macOS 版现已可用</span></h1>
-    <p>按你的系统选择版本。Windows 版提供 x64 安装包；macOS 版提供 Apple 芯片 ZIP，解压后将「Codex 启动器.app」拖入「应用程序」。请只从本页下载。</p>
+    <p>按你的系统选择版本。Windows 版提供 x64 安装包；macOS 版提供 Apple 芯片 DMG，打开后将「Codex 启动器.app」拖入「应用程序」。请只从本页下载。</p>
    </div>
     <div class="hero-badge"><i></i><span>当前最新 <b>v2.4.0</b></span></div>
   </div>
@@ -186,11 +187,12 @@ footer{border-top:1px solid #222a3e;background:#0d101c;padding:28px 0}
       <li>应用内检查更新，一键升级</li>
      </ul>
      <div class="download-file">
-      <span>版本 v2.4.0 · Apple 芯片 ZIP · 1,708,215 字节</span>
-      <code>SHA-256: 2c27ce0d0f9db275631786c2c41f3ad3f2b131218589d1a4d9155fd0e23ab195</code>
+      <span>版本 v2.4.0 · Apple 芯片 DMG · 2,052,487 字节</span>
+      <code>SHA-256: 468a2ea3a06db0d48e8e5c970c38bda91c8fd750989ef942c59e8513d1b1c5c5</code>
      </div>
-     <a class="download-button" href="downloads/Codex-Launcher-macOS-2.4.0-arm64.zip" download>下载 macOS 版 <span aria-hidden="true">↓</span></a>
+     <a class="download-button" href="downloads/Codex-Launcher-macOS-2.4.0-arm64.dmg" download>下载 macOS 版（.dmg） <span aria-hidden="true">↓</span></a>
      <p class="download-small">当前安装包为临时签名，未做 Apple Developer ID 签名与 Apple 公证，首次打开可能提示“无法验证开发者”。请在「系统设置 → 隐私与安全性」选择“仍要打开”，或右键启动器选择“打开”；下载后请先核对上方 SHA-256。</p>
+     <p class="download-small">应用内自动更新使用 ZIP 包，由启动器按签名清单自动下载校验，无需手动安装：<a href="downloads/Codex-Launcher-macOS-2.4.0-arm64.zip">Codex-Launcher-macOS-2.4.0-arm64.zip</a>。</p>
     </article>
    </div>
 
@@ -200,14 +202,14 @@ footer{border-top:1px solid #222a3e;background:#0d101c;padding:28px 0}
    </div>
 
    <div class="steps" aria-label="安装步骤">
-    <div class="step"><b>01</b><strong>下载并安装</strong><span>Windows 双击 .exe 按提示安装；macOS 解压 ZIP，将“Codex 启动器.app”拖入“应用程序”后打开。</span></div>
+    <div class="step"><b>01</b><strong>下载并安装</strong><span>Windows 双击 .exe 按提示安装；macOS 打开 DMG，将“Codex 启动器.app”拖入“应用程序”后打开。</span></div>
     <div class="step"><b>02</b><strong>输入卡密激活</strong><span>卡密请在 AI 补给站发卡网购买，激活后绑定当前电脑。</span></div>
     <div class="step"><b>03</b><strong>启动官方 Codex</strong><span>选择普通目录或隔离空间，点击“启动 Codex”。</span></div>
    </div>
 
    <div class="download-foot">
     <span>更新清单：<a href="updates/latest.json">Windows latest.json</a> · <a href="updates/latest-mac.json">macOS latest-mac.json</a> · 校验值：<a href="downloads/SHA256SUMS.txt">downloads/SHA256SUMS.txt</a> · Windows 更新签名：<a href="downloads/CodexLauncher_2.4.0_x64-setup.exe.sig">.sig</a></span>
-    <span>当前下载页提供 Windows x64 安装包与 macOS Apple 芯片 ZIP。</span>
+    <span>当前下载页提供 Windows x64 安装包与 macOS Apple 芯片 DMG；ZIP 仅供启动器自动更新与手动备用。</span>
    </div>
   </div>
  </section>
