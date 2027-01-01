@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AI 补给站：Codex Pro 200 套餐介绍与在线下单入口，同时提供 Windows Codex 启动器下载。">
+<meta name="description" content="AI 补给站：Codex Pro 200 套餐介绍与在线下单入口，同时提供 Windows 与 macOS Codex 启动器下载。">
 <title>AI 补给站 · Codex Pro 200 套餐与服务</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
@@ -70,7 +70,7 @@ nav{gap:clamp(12px,1.8vw,30px)}
 <header><div class="wrap bar">
 <a href="#top" class="brand"><i>✦</i>AI 补给站</a>
 <nav id="nav"><a href="#top">首页</a><a href="#plans" data-filter="全部">全部套餐</a><a href="#plans" data-filter="临期特惠">临期特惠</a><a href="#guides">使用教程</a><a href="#faq">常见问题</a><a href="downloads.html">下载启动器</a><button class="link phone-contact" data-help="联系客服">联系客服</button></nav>
-<div class="pair top-actions"><a class="top-download" href="downloads/CodexLauncher_2.4.0_x64-setup.exe" download><span class="long">下载 Windows 启动器</span><span class="short">下载启动器</span></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航">☰</button></div>
+<div class="pair top-actions"><a class="top-download" href="downloads.html"><span class="long">下载启动器</span><span class="short">下载启动器</span></a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航">☰</button></div>
 </div></header>
 <main>
 <div class="hero"><div class="wrap">
@@ -92,7 +92,7 @@ nav{gap:clamp(12px,1.8vw,30px)}
 <section id="faq"><div class="wrap split"><div><div class="eyebrow">04 / FAQ</div><h2>常见问题</h2></div><div id="questions"></div></div></section>
 </main>
 <footer><div class="wrap"><div class="row"><a href="#top" class="brand"><i>✦</i>AI 补给站</a><div class="pair"><a class="link" href="downloads.html">下载启动器</a><a class="link" href="https://shop.getcodecode.site/" target="_blank" rel="noopener noreferrer">订单查询 ↗</a><button class="link" data-help="联系客服">联系客服</button><button class="link" data-help="服务条款">服务条款</button><button class="link" data-help="隐私政策">隐私政策</button><button class="link" data-help="免责声明">免责声明</button><a href="#top" class="link">返回顶部 ↑</a></div></div>
-<p>点击套餐的「立即购买」将跳转到 AI 补给站发卡网完成下单；Windows 启动器下载与更新请见「下载启动器」页面。</p></div></footer>
+<p>点击套餐的「立即购买」将跳转到 AI 补给站发卡网完成下单；Windows 与 macOS 启动器下载与更新请见「下载启动器」页面。</p></div></footer>
 <dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
 <script>
 // 下单、订单查询与客服统一进入发卡网；启动器下载见 downloads.html。
@@ -168,7 +168,7 @@ const guides=[
  ['购买流程','从选择套餐到确认开通','先选择套餐，再选人数或周期。核对详情中的金额，点击「立即购买」会跳转到 AI 补给站发卡网，请在发卡网确认套餐、价格和有效期后完成下单。支付、订单和售后以发卡网为准。'],
  ['登录教程','了解登录与验证步骤','在官方应用或官方网站中使用自己的账号登录。按页面提示完成验证，不要将密码、验证码或恢复代码发给他人。'],
  ['订单与验证指引','核对套餐和有效期','下单后请在 AI 补给站发卡网核对订单、金额和有效期。需要登录验证时，请仅在官方页面操作。'],
- ['启动器下载与更新','Windows 版可直接下载','点击顶部导航的「下载启动器」进入独立下载页。安装后打开启动器，输入卡密激活；在窗口底部点击「检查更新」即可下载并安装新版本。macOS 安装包暂未提供。']]
+ ['启动器下载与更新','Windows 与 macOS 均可下载','点击顶部导航的「下载启动器」进入独立下载页。安装后打开启动器，输入卡密激活；在窗口底部点击「检查更新」即可下载并安装新版本。Windows 与 macOS 均支持普通目录 / 隔离空间。']]
 for(const [id,data] of [['service',services],['guides',guides]])$('#'+id+' .tiles').innerHTML=data.map(([t,d])=>'<button data-help="'+t+'"><span>'+t+'<b>↗</b></span><small>'+d+'</small></button>').join('')
 function help(t){
  if(t==='联系客服')return support()
@@ -180,7 +180,7 @@ function help(t){
  show(t,'<p>'+item[2]+'</p>'+(services.includes(item)?'<button class="primary" data-topic="'+t+'">咨询'+t.replace('咨询','')+'</button>':''))
 }
 $('#questions').innerHTML=[
- ['启动器在哪里下载，后续如何更新？','点击顶部导航的「下载启动器」进入独立下载页，也可以使用右上角的下载按钮。安装后打开启动器，点击底部的「检查更新」，发现新版本会下载并校验数字签名，随后一键安装并自动重启。当前没有 macOS 安装包。'],
+ ['启动器在哪里下载，后续如何更新？','点击顶部导航的「下载启动器」进入独立下载页，也可以使用右上角的下载按钮。Windows 与 macOS 安装后都可点击底部的「检查更新」，发现新版本会下载并校验数字签名，随后一键安装并自动重启。macOS 版目前提供 Apple 芯片 ZIP，临时签名且未公证，首次打开需按页面提示确认。'],
  ['如何购买、查询订单或联系客服？','点击任意套餐的「立即购买」会跳转到 AI 补给站发卡网（shop.getcodecode.site）。请在发卡网核对套餐、价格和有效期并完成下单，支付、订单查询与客服以发卡网为准。'],
  ['拼车与独享有什么区别？','个人独享供一人使用。拼车可选二人或三人共享，周期均为 30 天。'],
  ['临期特惠怎么计算时间？','按剩余天数选择 1 天、2 天或 3 天。请在开通前确认具体到期时间。'],
